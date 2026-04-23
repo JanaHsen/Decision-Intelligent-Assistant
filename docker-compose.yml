@@ -1,0 +1,40 @@
+services:
+  backend:
+    build: ./backend
+    container_name: dia-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - CHROMA_PERSIST_DIR=/app/chroma_db
+      - LOG_DIR=/app/logs
+      - EMBEDDING_MODEL=all-MiniLM-L6-v2
+      - RETRIEVAL_TOP_K=5
+      - MODEL_PATH=/app/models/priority_model.joblib
+      - VECTORIZER_PATH=/app/models/tfidf_vectorizer.joblib
+      - LABELING_CONFIG_PATH=/app/models/labeling_config.joblib
+    volumes:
+      - chroma_data:/app/chroma_db
+      - logs_data:/app/logs
+    networks:
+      - dia-network
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: dia-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - dia-network
+    restart: unless-stopped
+
+networks:
+  dia-network:
+    driver: bridge
+
+volumes:
+  chroma_data:
+  logs_data:
