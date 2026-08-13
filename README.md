@@ -88,7 +88,7 @@ Decision-Intelligent-Assistant/
 
 1. Clone the repository:
 ```bash
-   git clone https://github.com/<your-username>/Decision-Intelligent-Assistant.git
+   git clone https://github.com/JanaHsen/Decision-Intelligent-Assistant.git
    cd Decision-Intelligent-Assistant
 ```
 
